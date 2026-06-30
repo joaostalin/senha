@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senha Seguro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #f8fafc;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: #38bdf8;
+        }
+
+        .password-display {
+            margin-bottom: 1.5rem;
+        }
+
+        .password-display input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #334155;
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-size: 1.2rem;
+            text-align: center;
+            border-radius: 6px;
+            font-family: monospace;
+            outline: none;
+        }
+
+        .settings {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .settings label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .settings input[type="range"] {
+            width: 100%;
+            accent-color: #38bdf8;
+            cursor: pointer;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            background-color: #38bdf8;
+            color: #0f172a;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-generate:hover {
+            background-color: #0ea5e9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Gerador de Senha</h2>
+        
+        <div class="password-display">
+            <input type="text" id="password" readonly placeholder="Sua senha aparecerá aqui">
+        </div>
+
+        <div class="settings">
+            <label for="length">Comprimento: <span id="length-val">12</span> caracteres</label>
+            <input type="range" id="length" min="6" max="24" value="12" oninput="updateLength()">
+        </div>
+
+        <button class="btn-generate" onclick="generatePassword()">Gerar Senha</button>
+    </div>
+
+    <script>
+        function updateLength() {
+            document.getElementById('length-val').innerText = document.getElementById('length').value;
+        }
+
+        function generatePassword() {
+            const length = document.getElementById('length').value;
+            const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=";
+            let password = "";
+            
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * charset.length);
+                password += charset[randomIndex];
+            }
+            
+            document.getElementById('password').value = password;
+        }
+
+        // Gera uma senha automaticamente ao carregar a página
+        window.onload = generatePassword;
+    </script>
+</body>
+</html>
